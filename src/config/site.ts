@@ -4,7 +4,7 @@
  *         Services page, availability, and "hire me" sections are hidden.
  * true  = freelance mode: Services page, availability, and project call-to-actions are shown.
  */
-export const freelanceMode = true;
+export const freelanceMode = false;
 
 /**
  * CONTACT DETAILS SWITCH
@@ -23,17 +23,19 @@ export const showPhoto = false;
 
 export const siteConfig = {
   name: 'Ravi Prakash',
-  role: 'Senior .NET Engineer · Cloud & DevOps',
+  role: 'Senior .NET Engineer · Code to Cloud',
   headline: 'Cloud-native .NET · GCP · Kubernetes · CI/CD',
   /** Browser-tab / Google title for the home page. Keep under ~60 characters. */
-  seoTitle: 'Ravi Prakash | Senior ASP.NET Core Developer · Docker, Kubernetes',
-  jobTitle: 'Senior ASP.NET Core Developer',
+  /** Brand name shown in the header, browser tab and link previews */
+  brand: 'Scale from Scratch',
+  seoTitle: 'Scale from Scratch by Ravi Prakash · Code to Cloud',
+  jobTitle: 'Senior .NET Engineer',
   image: showPhoto ? '/images/ravi-prakash.jpg' : '/images/logo-icon.png',
   /** Topics used in structured data (schema.org knowsAbout) so Google understands the expertise. */
-  knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB', 'Redis', 'Cloud Pub/Sub', 'Event-driven architecture'],
+  knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Automation', 'Code to Cloud', 'Software Development', 'Cloud Solutions', 'Cloud Infrastructure', 'Infrastructure Solutions', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB', 'Redis', 'Cloud Pub/Sub', 'Event-driven architecture'],
   description: freelanceMode
-    ? 'Senior ASP.NET Core developer (7+ years) building .NET microservices with Docker, Kubernetes (GKE), CI/CD and Google Cloud. Open to full-time and remote roles.'
-    : 'Senior ASP.NET Core developer (7+ years) building .NET microservices with Docker, Kubernetes (GKE), CI/CD and Google Cloud. Open to full-time roles.',
+    ? 'Ravi Prakash, full-cycle software engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.'
+    : 'Ravi Prakash, full-cycle software engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.',
   url: 'https://raviprakash.dev',
   email: 'raviprakash.mailbox@gmail.com',
   phone: '+91-8860711226', // only shown when showPhone = true
@@ -62,10 +64,11 @@ export const navigation = [
 export const openTo = [
   {
     title: 'Full-time roles in India',
-    description: 'Senior .NET or cloud-focused engineering roles as a full-time employee, either remote or on-site (hybrid also works), anywhere in India.',
+    description: 'Senior software engineering roles as a full-time employee, with a product or engineering team anywhere in India.',
   },
   {
     title: 'Remote roles with global teams',
+    freelanceOnly: true,
     description: 'Full-time or long-term contract roles with product teams in Europe and the USA, with working hours that overlap.',
   },
   {

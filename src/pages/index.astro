@@ -1,101 +1,107 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleList from '../components/ArticleList.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
 import AvailabilityPanel from '../components/AvailabilityPanel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getLatestPosts } from '../lib/posts';
-import { siteConfig, skillGroups, experience, workingPrinciples, openTo, freelanceMode, showPhoto } from '../config/site';
+import { siteConfig, skillGroups, experience, services, workingPrinciples, openTo, freelanceMode, showPhoto } from '../config/site';
 
 const posts = await getLatestPosts(3);
 const currentRole = experience[0];
+const fullTime = openTo[0];
 ---
 <BaseLayout title={siteConfig.name} description={siteConfig.description}>
-  <section class:list={["hero", "hero-profile", { "hero-with-photo": showPhoto }]}>
+
+  <!-- 1. Hero -->
+  <section class="hero">
     <div class="hero-main">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> {freelanceMode ? siteConfig.remote : siteConfig.location}</p>
-    <h1>Full-Cycle Software Engineer<br /><span>Building Modern Software, Cloud &amp; DevOps Solutions.</span></h1>
-    <p class="hero-copy">
-      I build reliable web applications and APIs, and take them all the way to production:
-      containerized, deployed through automated CI/CD pipelines, and running on the cloud.
-      My main stack is ASP.NET Core, Docker, Kubernetes and Google Cloud.
-      {freelanceMode
-        ? ' I am open to a full-time role with a company in India or abroad, and to selected remote projects with teams in Europe and the USA.'
-        : ' I am open to full-time senior engineering roles.'}
-    </p>
-    <p class="hero-note">I start simple and build for the users you have today, with a clean path to scale when you grow.</p>
-    <div class="hero-actions">
-      {freelanceMode ? (
-        <>
-          <a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="/experience/">View experience</a>
-        </>
-      ) : (
-        <>
-          <a class="button button-primary" href="/experience/">View experience <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="/blog/">Read articles</a>
-        </>
-      )}
+      <p class="eyebrow"><span class="eyebrow-dot"></span> {siteConfig.remote}</p>
+      <h1><span class="nowrap">Full-Cycle Software Engineer</span><span class="h1-sub">Building Modern Software, Cloud &amp; DevOps Solutions.</span></h1>
+      <p class="hero-copy">
+        I build reliable web applications and APIs, and take them all the way to production:
+        containerized, deployed through automated CI/CD pipelines, and running on the cloud.
+        My main stack is ASP.NET Core, Docker, Kubernetes and Google Cloud.
+        {freelanceMode
+          ? ' I am open to a full-time role with a company in India or abroad, and to selected remote projects with teams in Europe and the USA.'
+          : ' I am open to full-time senior engineering roles.'}
+      </p>
+      <p class="hero-note">I start simple, build for the users a product has today, and keep a clean path to scale as it grows.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/experience/">View experience <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="/contact/">Get in touch</a>
+      </div>
     </div>
-    <div class="topic-row" aria-label="Core technologies">
-      <span>Google Cloud</span><span>Kubernetes (GKE)</span><span>Docker</span><span>CI/CD</span><span>GitHub Actions</span><span>C# / .NET</span><span>ASP.NET Core</span><span>Microservices</span>
-    </div>
-    </div>
-    {showPhoto && (
-    <figure class="hero-photo">
-      <picture>
-        <source media="(max-width: 800px)" srcset="/images/ravi-prakash-wide.jpg" width="1200" height="900" />
-        <img src="/images/ravi-prakash.jpg" alt="Ravi Prakash, Senior ASP.NET Core Developer" width="800" height="800" loading="eager" fetchpriority="high" />
-      </picture>
-    </figure>
+
+    {showPhoto ? (
+      <figure class="hero-photo">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/images/ravi-prakash-wide.jpg" width="1200" height="900" />
+          <img src="/images/ravi-prakash.jpg" alt="Ravi Prakash, Full-Cycle Software Engineer" width="800" height="800" loading="eager" fetchpriority="high" />
+        </picture>
+      </figure>
+    ) : (
+      <div class="glance-card" aria-label="Profile at a glance">
+        <div class="glance-bar" aria-hidden="true"><i></i><i></i><i></i><span>profile.json</span></div>
+        <pre class="glance-body"><span class="p">{'{'}</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="s">"{siteConfig.name}"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Full-Cycle Software Engineer"</span><span class="p">,</span>
+  <span class="k">"experience"</span><span class="p">:</span> <span class="s">"7+ years"</span><span class="p">,</span>
+  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"ASP.NET Core"</span><span class="p">,</span> <span class="s">"Docker"</span><span class="p">,</span>
+            <span class="s">"Kubernetes"</span><span class="p">,</span> <span class="s">"GCP"</span><span class="p">,</span> <span class="s">"AWS"</span><span class="p">],</span>
+  <span class="k">"currently"</span><span class="p">:</span> <span class="s">"S&amp;P Global Mobility"</span><span class="p">,</span>
+  <span class="k">"based"</span><span class="p">:</span> <span class="s">"{siteConfig.location}"</span><span class="p">,</span>
+  <span class="k">"motto"</span><span class="p">:</span> <span class="s">"Build &amp; Ship"</span>
+<span class="p">{'}'}</span></pre>
+      </div>
     )}
   </section>
 
+  <!-- 2. Technology strip -->
+  <section class="tech-strip" aria-label="Core technologies">
+    <div class="topic-row">
+      <span>Software Development</span><span>Cloud Solutions</span><span>Infrastructure</span><span>Google Cloud</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Automation</span><span>Code to Cloud</span><span>ASP.NET Core</span><span>TypeScript</span><span>#ScaleFromScratch</span>
+    </div>
+  </section>
+
+  <!-- 3. Highlights -->
   <section class="stats-row" aria-label="Professional highlights">
     <div class="stat-item"><strong>7+ years</strong><span>Building .NET systems, now cloud-native on GCP</span></div>
     <div class="stat-item"><strong>Dev + DevOps</strong><span>I write the code and ship it: Docker, CI/CD, GKE</span></div>
     <div class="stat-item"><strong>3M+</strong><span>Records processed by the platform I work on</span></div>
-    <div class="stat-item"><strong>USA client</strong><span>Currently delivering for S&amp;P Global Mobility</span></div>
+    <div class="stat-item"><strong>USA client</strong><span>Delivering for S&amp;P Global Mobility through my employer</span></div>
   </section>
 
+  <!-- 4. What I do -->
   <section class="section-block">
     <div class="section-heading">
-      <div><p class="eyebrow">Availability</p><h2>What I'm open to</h2></div>
-      <a class="text-link" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+      <div><p class="eyebrow">What I do</p><h2>From code to cloud</h2></div>
+      <a class="text-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
     </div>
-    <div class="open-to-grid">
-      {openTo.map((item) => (
+    <div class="services-grid">
+      {services.map((service, i) => (
         <article class="service-card">
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
+          <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
         </article>
       ))}
     </div>
   </section>
 
   {freelanceMode && (
-  <>
-  <section class="section-block">
-    <div class="section-heading">
-      <div><p class="eyebrow">How I can help</p><h2>Services</h2></div>
-      <a class="text-link" href="/services/">Service details <span aria-hidden="true">→</span></a>
-    </div>
-    <ServicesGrid />
-  </section>
-
-  <section class="section-block">
-    <div class="section-heading">
-      <div><p class="eyebrow">Working together</p><h2>Built for remote collaboration</h2></div>
-    </div>
-    <AvailabilityPanel />
-    <ul class="principles-list">
-      {workingPrinciples.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-  </>
+    <section class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">Working together</p><h2>Built for remote collaboration</h2></div>
+      </div>
+      <AvailabilityPanel />
+      <ul class="principles-list">
+        {workingPrinciples.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
   )}
 
-  <section class="section-block experience-preview">
+  <!-- 5. Current work -->
+  <section class="section-block">
     <div class="section-heading">
       <div><p class="eyebrow">Current work</p><h2>{currentRole.role}</h2></div>
       <a class="text-link" href="/experience/">Full experience <span aria-hidden="true">→</span></a>
@@ -114,10 +120,10 @@ const currentRole = experience[0];
     </div>
   </section>
 
+  <!-- 6. Skills -->
   <section class="section-block">
     <div class="section-heading">
       <div><p class="eyebrow">Technology</p><h2>Technical skills</h2></div>
-      <a class="text-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
     </div>
     <div class="skills-grid">
       {skillGroups.map((group) => (
@@ -129,6 +135,7 @@ const currentRole = experience[0];
     </div>
   </section>
 
+  <!-- 7. Articles -->
   <section class="section-block">
     <div class="section-heading">
       <div><p class="eyebrow">Technical writing</p><h2>Latest articles</h2></div>
@@ -137,5 +144,19 @@ const currentRole = experience[0];
     <ArticleList posts={posts} layout="grid" emptyTitle="Technical notes are coming here." />
   </section>
 
-  {freelanceMode && <CtaBand />}
+  <!-- 8. Closing call to action -->
+  {freelanceMode ? (
+    <CtaBand />
+  ) : (
+    <section class="cta-band">
+      <div>
+        <h2>{fullTime?.title ?? 'Open to full-time roles'}</h2>
+        <p>{fullTime?.description}</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/contact/">Contact me <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  )}
 </BaseLayout>

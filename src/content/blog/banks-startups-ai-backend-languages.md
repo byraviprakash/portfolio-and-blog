@@ -36,13 +36,13 @@ Every backend language has a place where it shines. This article looks at why ba
 5. **Quick to start:** .NET Minimal APIs and Spring Boot (with Spring Initializr) get a small API running in very little time.
 6. **Free with long-term support:** Both are open source. .NET has Microsoft's LTS releases, and Java has LTS versions from Oracle and vendors like Eclipse Temurin and Amazon Corretto.
 
-> **Pitch line:** "Startup speed at the start, bank-grade reliability."
+> **In short:** startup speed at the start, bank-grade reliability later.
 
 ## 4. But Node.js and FastAPI can do this too
 
 - Yes, both are capable and neither is going away. They have large communities and are used by big companies.
-- In small projects, the developer matters more than the technology. The client wants work delivered on time, running well and easy to maintain.
-- **Real pitch:** "I have 7+ years of experience in C# and .NET, so I will deliver fast, clean and reliable work."
+- In small projects, the developer matters more than the technology. The business wants work delivered on time, running well and easy to maintain.
+- **In practice:** a developer who knows their stack deeply will deliver faster, cleaner and more reliable work than one chasing the newest tool.
 
 ## 5. Where Python is actually better
 
