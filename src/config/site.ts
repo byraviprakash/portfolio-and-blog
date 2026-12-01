@@ -27,8 +27,8 @@ export const siteConfig = {
   headline: 'Cloud-native .NET · GCP · Kubernetes · CI/CD',
   /** Browser-tab / Google title for the home page. Keep under ~60 characters. */
   /** Brand name shown in the header, browser tab and link previews */
-  brand: 'Scale from Scratch',
-  seoTitle: 'Scale from Scratch by Ravi Prakash · Code to Cloud',
+  brand: 'Ravi Prakash',
+  seoTitle: 'Ravi Prakash | Full-Cycle Software Engineer · Code to Cloud',
   jobTitle: 'Senior .NET Engineer',
   image: showPhoto ? '/images/ravi-prakash.jpg' : '/images/logo-icon.png',
   /** Topics used in structured data (schema.org knowsAbout) so Google understands the expertise. */
@@ -40,7 +40,7 @@ export const siteConfig = {
   email: 'raviprakash.mailbox@gmail.com',
   phone: '+91-8860711226', // only shown when showPhone = true
   location: 'New Delhi, India',
-  remote: freelanceMode ? 'Open to full-time roles and remote work' : 'Based in New Delhi, India · Open to full-time roles',
+  remote: freelanceMode ? 'Open to full-time roles and remote work' : 'New Delhi, India · Open to full-time roles in India, or as a remote full-time team member',
   timezone: 'IST (UTC+5:30)',
   social: {
     github: 'https://github.com/byraviprakash',
@@ -63,8 +63,8 @@ export const navigation = [
  */
 export const openTo = [
   {
-    title: 'Full-time roles in India',
-    description: 'Senior software engineering roles as a full-time employee, with a product or engineering team anywhere in India.',
+    title: 'Open to full-time employment',
+    description: 'Senior software engineering roles as a full-time employee: with companies in India, or fully remote with international teams.',
   },
   {
     title: 'Remote roles with global teams',

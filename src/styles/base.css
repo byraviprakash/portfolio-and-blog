@@ -1,0 +1,40 @@
+/* =========================================================
+   BASE  -  reset and default styles for plain HTML elements
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--speed) ease, color var(--speed) ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--ink);
+}
+
+a { color: inherit; text-decoration: none; transition: color var(--speed-fast) ease; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; }
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Page container */
+.site-shell { width: min(var(--page-width), calc(100% - var(--page-gutter))); margin: 0 auto; }
+main { padding-bottom: 88px; }

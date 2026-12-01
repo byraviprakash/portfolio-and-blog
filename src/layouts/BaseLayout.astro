@@ -1,6 +1,13 @@
 ---
 import { siteConfig, navigation, showEmail, showPhone } from '../config/site';
+// Styles - one central set, imported in this order (see src/styles/global.css for what each file does)
 import '../styles/global.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/pages.css';
+import '../styles/effects.css';
 
 interface Props {
   title?: string;
@@ -39,7 +46,7 @@ const jsonLd = {
       '@id': new URL('/#website', siteUrl).href,
       url: siteUrl.href,
       name: siteConfig.brand,
-      alternateName: ['ScaleFromScratch', siteConfig.name],
+      alternateName: ['Ravi Prakash, Full-Cycle Software Engineer'],
       author: { '@id': personId },
       inLanguage: 'en',
     },
@@ -95,7 +102,7 @@ const jsonLd = {
           <span class="monogram" aria-hidden="true">R<span>.</span></span>
           <span class="brand-words">
             <span class="wordmark"><span class="wm-first">Ravi</span><span class="wm-last">Prakash</span></span>
-            <span class="brand-tag">Build &amp; Ship</span>
+            <span class="brand-tag">Code to Cloud</span>
           </span>
         </a>
         <nav id="site-nav" aria-label="Main navigation">
@@ -150,6 +157,39 @@ const jsonLd = {
         try { localStorage.setItem('theme', next); } catch (e) {}
         syncThemeLabel();
       });
+
+      // Header gets a soft shadow once the page is scrolled
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Scroll reveal: sections and cards fade up as they come into view (styles in effects.css)
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealTargets = document.querySelectorAll(
+          'main .section-heading, .tech-strip, .stats-row > *, .services-grid > *, .skills-grid > *, .article-grid > *, ' +
+          '.current-role-card, .timeline-item, .education-card, .contact-panel > div, .content-panel, .cta-band, .filter-row'
+        );
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            // show it when it comes into view, or straight away if the visitor already scrolled past it
+            if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+            const el = entry.target;
+            const delay = parseInt(el.style.getPropertyValue('--reveal-delay')) || 0;
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+            // remove the helper classes afterwards so hover effects work normally
+            setTimeout(() => { el.classList.remove('reveal', 'is-visible'); el.style.removeProperty('--reveal-delay'); }, 750 + delay);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        revealTargets.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave as is
+          const index = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+          el.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 70}ms`);
+          el.classList.add('reveal');
+          observer.observe(el);
+        });
+      }
     </script>
   </body>
 </html>

@@ -6,7 +6,7 @@ import { siteConfig, freelanceMode, showEmail, showPhone } from '../config/site'
 
 const subject = encodeURIComponent(freelanceMode ? 'Job opportunity / project enquiry' : 'Job opportunity');
 ---
-<BaseLayout title="Contact Ravi Prakash" description={freelanceMode ? 'Contact Ravi Prakash, senior ASP.NET Core developer, about a full-time role or a .NET, Docker, Kubernetes or Google Cloud project.' : 'Contact Ravi Prakash, senior ASP.NET Core developer open to full-time roles.'}>
+<BaseLayout title="Contact Ravi Prakash" description={freelanceMode ? 'Contact Ravi Prakash, senior ASP.NET Core developer, about a full-time role or a .NET, Docker, Kubernetes or Google Cloud project.' : 'Contact Ravi Prakash, full-cycle software engineer open to full-time roles in India or fully remote with international teams.'}>
   {freelanceMode ? (
     <PageIntro
       eyebrow="Contact"
@@ -17,7 +17,7 @@ const subject = encodeURIComponent(freelanceMode ? 'Job opportunity / project en
     <PageIntro
       eyebrow="Contact"
       title="Let's connect."
-      description="I am open to full-time senior engineering roles. For opportunities, technical discussions, or professional conversations, feel free to reach out."
+      description="I am open to full-time senior engineering roles, in India or fully remote with international teams. For opportunities, technical discussions, or professional conversations, feel free to reach out."
     />
   )}
 

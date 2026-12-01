@@ -1,0 +1,134 @@
+/* =========================================================
+   DESIGN TOKENS  -  the single place to change the look of the site
+   ---------------------------------------------------------
+   Colours, fonts, text sizes, spacing, corners, shadows and motion
+   are defined here once and used everywhere else through var(--name).
+   Change a value here and it updates on every page.
+   ========================================================= */
+
+:root {
+  /* ---------- Fonts ---------- */
+  --font-heading: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* ---------- Text sizes (one scale for every page) ---------- */
+  --fs-hero: clamp(30px, 3.6vw, 42px);  /* Home heading only */
+  --fs-title: 24px;                     /* page titles: Experience, Articles, About, Contact, articles */
+  --fs-section: 20px;                   /* section headings */
+  --fs-card: 16px;                      /* card titles */
+  --fs-stat: 22px;                      /* highlight numbers (7+ years, 3M+) */
+  --fs-body: 14px;                      /* all paragraphs and lists */
+  --fs-small: 12px;                     /* dates, meta, footer, small links */
+  --fs-label: 11px;                     /* tags, eyebrows, categories */
+  --fs-nav: 13.5px;
+  --fs-button: 13px;
+  --fs-brand: 20px;                     /* "Ravi Prakash" in the header */
+
+  /* ---------- Font weights ---------- */
+  --fw-regular: 400;
+  --fw-medium: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+
+  /* ---------- Line heights and letter spacing ---------- */
+  --lh-tight: 1.15;
+  --lh-heading: 1.3;
+  --lh-body: 1.75;
+  --ls-heading: -.025em;
+  --ls-label: .14em;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --page-width: 1120px;
+  --page-gutter: 48px;
+
+  /* ---------- Corners ---------- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --speed-fast: .15s;
+  --speed: .25s;
+  --speed-slow: .6s;
+
+  /* ---------- Colours: LIGHT theme (default) ---------- */
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --bg-glow: rgba(201, 154, 58, .10);
+  --surface: #ffffff;
+  --surface-2: #f3f5f8;
+  --ink: #0f172a;           /* headings */
+  --text: #334155;          /* body text */
+  --muted: #64748b;         /* secondary text */
+  --faint: #94a3b8;         /* meta text */
+  --line: #e4e7ec;          /* borders */
+  --line-strong: #cbd2db;
+  --accent: #a87a22;        /* gold, dark enough to read on white */
+  --accent-strong: #8a6318;
+  --accent-soft: rgba(201, 154, 58, .12);
+  --accent-glow: rgba(201, 154, 58, .28);
+  --gold-gradient: linear-gradient(180deg, #d4a64a 0%, #b58430 55%, #8a6318 100%);
+  --ring-gradient: linear-gradient(135deg, #f6dd96, #d9b25c 50%, #8a6421);
+  --btn-bg: #0f172a;
+  --btn-text: #ffffff;
+  --btn-hover: #1e293b;
+  --header-bg: rgba(255, 255, 255, .82);
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --success: #22c55e;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+  --shadow-hover: 0 2px 4px rgba(15, 23, 42, .05), 0 16px 36px rgba(15, 23, 42, .10);
+  --shadow-header: 0 6px 24px rgba(15, 23, 42, .08);
+}
+
+/* ---------- Colours: DARK theme ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1114;
+  --bg-glow: rgba(217, 178, 92, .10);
+  --surface: #141a1e;
+  --surface-2: #1a2126;
+  --ink: #f1f5f9;
+  --text: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --line: #242d34;
+  --line-strong: #34404a;
+  --accent: #d9b25c;
+  --accent-strong: #f0cf7e;
+  --accent-soft: rgba(217, 178, 92, .12);
+  --accent-glow: rgba(217, 178, 92, .30);
+  --gold-gradient: linear-gradient(180deg, #f6dd96 0%, #d9b25c 55%, #b8862f 100%);
+  --btn-bg: #d9b25c;
+  --btn-text: #14110a;
+  --btn-hover: #e8c473;
+  --header-bg: rgba(13, 17, 20, .82);
+  --code-bg: #0a0d10;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 16px 36px rgba(0, 0, 0, .35);
+  --shadow-header: 0 6px 24px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 760px) {
+  :root {
+    --fs-hero: min(calc(100cqi / 13.6), 27px);
+    --fs-title: 22px;
+    --fs-section: 19px;
+    --fs-stat: 20px;
+    --fs-nav: 15px;
+    --fs-brand: 19px;
+    --page-gutter: 32px;
+  }
+}
