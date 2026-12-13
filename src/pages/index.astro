@@ -4,7 +4,7 @@ import ArticleList from '../components/ArticleList.astro';
 import AvailabilityPanel from '../components/AvailabilityPanel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getLatestPosts } from '../lib/posts';
-import { siteConfig, skillGroups, experience, services, workingPrinciples, openTo, freelanceMode, showPhoto } from '../config/site';
+import { siteConfig, experience, services, workingPrinciples, openTo, freelanceMode, showPhoto } from '../config/site';
 
 const posts = await getLatestPosts(3);
 const currentRole = experience[0];
@@ -129,22 +129,7 @@ const fullTime = openTo[0];
     </div>
   </section>
 
-  <!-- 6. Skills -->
-  <section class="section-block">
-    <div class="section-heading">
-      <div><p class="eyebrow">Technology</p><h2>Technical skills</h2></div>
-    </div>
-    <div class="skills-grid">
-      {skillGroups.map((group) => (
-        <div class="skill-card">
-          <h3>{group.title}</h3>
-          <div class="tag-list">{group.skills.map((skill) => <span>{skill}</span>)}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- 7. Articles -->
+  <!-- 6. Articles -->
   <section class="section-block">
     <div class="section-heading">
       <div><p class="eyebrow">Technical writing</p><h2>Latest articles</h2></div>
@@ -153,7 +138,7 @@ const fullTime = openTo[0];
     <ArticleList posts={posts} layout="grid" emptyTitle="Technical notes are coming here." />
   </section>
 
-  <!-- 8. Closing call to action -->
+  <!-- 7. Closing call to action -->
   {freelanceMode ? (
     <CtaBand />
   ) : (
