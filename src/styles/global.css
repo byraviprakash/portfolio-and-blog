@@ -1,20 +1,5 @@
 /* =========================================================
-   GLOBAL STYLESHEET  -  web fonts
-   ---------------------------------------------------------
-   All style files are imported, in this order, at the top of
-   src/layouts/BaseLayout.astro. Later files build on earlier ones.
-
-   0. global.css      web fonts (this file)
-   1. tokens.css      colours (light + dark), fonts, text sizes, spacing, shadows
-                      >>> change the look of the whole site here <<<
-   2. base.css        reset and plain HTML elements (body, headings, links)
-   3. layout.css      header (logo, menu, theme button) and footer
-   4. components.css  buttons, tags, labels, section headings, cards, call-to-action box
-   5. pages.css       Home, Articles, article page, About, Experience, Contact
-   6. effects.css     light animations (respect "reduce motion")
-
-   Rule of thumb: never type a colour or font size in a page or component file;
-   add or reuse a token in tokens.css and use var(--token-name).
+   GLOBAL STYLESHEET - web fonts
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap');

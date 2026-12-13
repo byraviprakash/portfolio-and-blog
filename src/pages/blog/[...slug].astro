@@ -33,14 +33,21 @@ const { newer, older } = await getAdjacentPosts(post);
   <article class="prose-wrap">
     <a class="back-link" href="/blog/">← All articles</a>
     <header class="article-header">
-      <a class="category" href={getCategoryUrl(category)}>{category}</a>
-      <h1>{title}</h1>
-      <p class="article-description">{description}</p>
-      <div class="article-meta">
+      <div class="meta-inline">
+        <a class="meta-accent" href={getCategoryUrl(category)}>{category}</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'long')}</time>
-        {updatedDate && <span>Updated {formatDate(updatedDate, 'long')}</span>}
+        {updatedDate && (
+          <>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Updated {formatDate(updatedDate, 'long')}</span>
+          </>
+        )}
+        <span class="meta-sep" aria-hidden="true">·</span>
         <span>{getReadingTime(post)} min read</span>
       </div>
+      <h1>{title}</h1>
+      <p class="article-description">{description}</p>
     </header>
     <div class="prose"><Content /></div>
     <TagList tags={tags} />

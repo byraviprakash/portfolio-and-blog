@@ -9,10 +9,16 @@ const { post } = Astro.props;
 const { title, description, category, pubDate } = post.data;
 const href = getPostUrl(post);
 ---
-<article class="article-card">
-  <div class="article-meta">
-    <a class="category" href={getCategoryUrl(category)}>{category}</a>
+<article
+  class="article-card"
+  data-article-card
+  data-search={`${title} ${description} ${category} ${post.data.tags.join(' ')}`.toLowerCase()}
+>
+  <div class="meta-inline">
+    <a class="meta-accent" href={getCategoryUrl(category)}>{category}</a>
+    <span class="meta-sep" aria-hidden="true">·</span>
     <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    <span class="meta-sep" aria-hidden="true">·</span>
     <span>{getReadingTime(post)} min read</span>
   </div>
   <h3><a href={href}>{title}</a></h3>

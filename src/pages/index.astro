@@ -4,34 +4,64 @@ import ArticleList from '../components/ArticleList.astro';
 import AvailabilityPanel from '../components/AvailabilityPanel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getLatestPosts } from '../lib/posts';
-import { siteConfig, experience, services, workingPrinciples, openTo, freelanceMode, showPhoto } from '../config/site';
+import {
+  siteConfig,
+  homeHero,
+  highlights,
+  caseStudies,
+  recognitions,
+  experience,
+  services,
+  workingPrinciples,
+  openTo,
+  freelanceMode,
+  showPhoto,
+  showEmail,
+} from '../config/site';
 
 const posts = await getLatestPosts(3);
 const currentRole = experience[0];
 const fullTime = openTo[0];
+const featuredRecognitions = recognitions.slice(0, 3);
+const coreStack = [
+  'ASP.NET Core',
+  'C#',
+  '.NET 8 / 10',
+  'Python',
+  'Angular',
+  'Microservices',
+  'Google Cloud (GKE, Pub/Sub, Cloud SQL)',
+  'AWS',
+  'Docker',
+  'Kubernetes',
+  'GitHub Actions',
+  'Redis',
+  'MongoDB',
+  'SQL Server',
+  'OpenTelemetry',
+];
 ---
-<BaseLayout title={siteConfig.name} description={siteConfig.description}>
+<BaseLayout title={siteConfig.name} description={siteConfig.description} type="profile" profilePage={true}>
+  <!-- Top utility row: location kicker + theme switch -->
+  <div class="hero-topbar">
+    <p class="eyebrow" style="margin: 0;">{homeHero.kicker}</p>
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
 
-  <!-- 1. Hero -->
+  <!-- 1. Split Hero -->
   <section class="hero">
     <div class="hero-main">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> {siteConfig.remote}</p>
-      <h1><span class="nowrap">Software & Cloud Solutions Engineer</span><span class="h1-sub">Engineering Scalable Systems from Code to Cloud.</span></h1>
-      <p class="hero-copy">
-        I design, build and deliver modern software solutions, from backend services and web applications
-        to cloud infrastructure and production deployments. My core technologies include ASP.NET Core, Angular,
-        Python, Docker, Kubernetes and Google Cloud, with hands-on experience in application architecture,
-        CI/CD automation and production operations.
-      </p>
-      <p class="hero-copy hero-copy-follow">
-        {freelanceMode
-          ? 'I am open to a full-time role with a company in India or abroad, and to selected remote projects with teams in Europe and the USA.'
-          : 'I am open to senior engineering opportunities in India and full-time remote roles with international teams.'}
-      </p>
-      <p class="hero-note">I start simple, build for the users a product has today, and keep a clean path to scale as it grows.</p>
+      <h1>{homeHero.title}</h1>
+      <p class="hero-sub">{homeHero.subtitle}</p>
+      <p class="hero-copy">{homeHero.lead}</p>
+      <p class="hero-note">{homeHero.philosophy}</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="/experience/">View experience <span aria-hidden="true">→</span></a>
-        <a class="button button-secondary" href="/contact/">Get in touch</a>
+        <a class="button button-primary" href="/experience/">Explore experience <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="/recognition/">Awards & recognition</a>
+        <a class="button button-ghost" href="#case-studies">Case studies ↓</a>
       </div>
     </div>
 
@@ -40,12 +70,24 @@ const fullTime = openTo[0];
         <div class="hero-photo-frame">
           <picture>
             <source type="image/webp" srcset="/images/ravi-prakash-portrait-navy-balanced.webp" width="1111" height="1445" />
-            <img src="/images/ravi-prakash-portrait-navy-balanced.png" alt="Portrait of Ravi Prakash, Software &amp; Cloud Solutions Engineer" width="1111" height="1445" loading="eager" fetchpriority="high" decoding="async" />
+            <img
+              src="/images/ravi-prakash-portrait-navy-balanced.png"
+              alt="Portrait of Ravi Prakash, Software & Cloud Solutions Engineer"
+              width="1111"
+              height="1445"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
           </picture>
         </div>
-        <figcaption class="hero-photo-badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span><strong>{siteConfig.name}</strong><small>Senior Software Engineer · 7+ yrs</small></span>
+        <figcaption class="hero-photo-caption">
+          <div>
+            <strong>{siteConfig.name}</strong>
+            <small>{siteConfig.role} · 7+ Years</small>
+          </div>
+          <a class="text-link" href="/about/">Profile <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>
     ) : (
@@ -53,43 +95,144 @@ const fullTime = openTo[0];
         <div class="glance-bar" aria-hidden="true"><i></i><i></i><i></i><span>profile.json</span></div>
         <pre class="glance-body"><span class="p">{'{'}</span>
   <span class="k">"name"</span><span class="p">:</span> <span class="s">"{siteConfig.name}"</span><span class="p">,</span>
-  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Software &amp; Cloud Solutions Engineer"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"{siteConfig.role}"</span><span class="p">,</span>
   <span class="k">"experience"</span><span class="p">:</span> <span class="s">"7+ years"</span><span class="p">,</span>
   <span class="k">"stack"</span><span class="p">: [</span><span class="s">"ASP.NET Core"</span><span class="p">,</span> <span class="s">"Docker"</span><span class="p">,</span>
             <span class="s">"Kubernetes"</span><span class="p">,</span> <span class="s">"GCP"</span><span class="p">,</span> <span class="s">"AWS"</span><span class="p">],</span>
-  <span class="k">"currently"</span><span class="p">:</span> <span class="s">"S&amp;P Global Mobility"</span><span class="p">,</span>
-  <span class="k">"based"</span><span class="p">:</span> <span class="s">"{siteConfig.location}"</span><span class="p">,</span>
-  <span class="k">"motto"</span><span class="p">:</span> <span class="s">"Build &amp; Ship"</span>
+  <span class="k">"currently"</span><span class="p">:</span> <span class="s">"Pure Software (Happiest Minds)"</span><span class="p">,</span>
+  <span class="k">"based"</span><span class="p">:</span> <span class="s">"{siteConfig.location}"</span>
 <span class="p">{'}'}</span></pre>
       </div>
     )}
   </section>
 
-  <!-- 2. Technology strip -->
-  <section class="tech-strip" aria-label="Core technologies">
-    <div class="topic-row">
-      <span>Software Development</span><span>Cloud Solutions</span><span>Infrastructure</span><span>Google Cloud</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Automation</span><span>ASP.NET Core</span><span>Angular</span><span>Python</span><span>TypeScript</span><span>CodeToCloud</span>
+  <!-- 2. Full-Width KPI Strip -->
+  <section class="stats-row" aria-label="Career impact metrics">
+    {highlights.map((item) => (
+      <div class="stat-item">
+        <strong class="tabular-nums">{item.value}</strong>
+        <span class="stat-label">{item.label}</span>
+        <span class="stat-detail">{item.detail}</span>
+      </div>
+    ))}
+  </section>
+
+  <!-- 3. Core Stack Strip (unboxed text) -->
+  <div class="stack-strip" aria-label="Core engineering stack">
+    <span class="stack-strip-label">Core stack</span>
+    <span class="meta-sep" aria-hidden="true">/</span>
+    <div class="meta-inline">
+      {coreStack.map((tech, idx) => (
+        <>
+          {idx > 0 && <span class="meta-sep" aria-hidden="true">·</span>}
+          <span>{tech}</span>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <!-- 4. Interactive Case Studies & Architecture Workbench -->
+  <section class="section-block" id="case-studies">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Production Architecture</p>
+        <h2>Selected systems & case studies</h2>
+        <p class="section-sub">Select a system below to inspect the problem, architecture pattern, and production outcome.</p>
+      </div>
+      <a class="text-link" href="/experience/">Career timeline <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="case-workbench">
+      <div class="case-selector" role="tablist" aria-label="Engineering case studies">
+        {caseStudies.map((cs, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="case-tab"
+            id={`tab-${cs.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${cs.id}`}
+            data-case-tab={cs.id}
+          >
+            <span class="case-tab-meta">{cs.category} · {cs.period}</span>
+            <span class="case-tab-title">{cs.title}</span>
+            <span class="case-tab-org">{cs.organization}</span>
+          </button>
+        ))}
+      </div>
+
+      <div>
+        {caseStudies.map((cs, index) => (
+          <article
+            class="case-detail-panel"
+            role="tabpanel"
+            id={`panel-${cs.id}`}
+            aria-labelledby={`tab-${cs.id}`}
+            data-case-panel={cs.id}
+            hidden={index !== 0}
+          >
+            <div>
+              <div class="case-detail-head">
+                <div class="meta-inline">
+                  <span class="meta-accent">{cs.category}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>{cs.organization}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="tabular-nums">{cs.metric}</span>
+                </div>
+                <h3>{cs.title}</h3>
+              </div>
+              <p class="case-detail-summary">{cs.summary}</p>
+
+              <div class="case-spec-grid">
+                <div class="case-spec-box">
+                  <strong>Engineering Challenge</strong>
+                  <p>{cs.challenge}</p>
+                </div>
+                <div class="case-spec-box">
+                  <strong>Architecture & Pattern</strong>
+                  <p>{cs.architecture}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-detail-foot">
+              <div class="meta-inline">
+                {cs.stack.map((tech, idx) => (
+                  <>
+                    {idx > 0 && <span class="meta-sep" aria-hidden="true">·</span>}
+                    <span>{tech}</span>
+                  </>
+                ))}
+              </div>
+              <button
+                type="button"
+                class="button button-secondary"
+                data-open-case={cs.id}
+              >
+                Full architecture brief <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- 3. Highlights -->
-  <section class="stats-row" aria-label="Professional highlights">
-    <div class="stat-item"><strong>7+ years</strong><span>Building .NET systems, now cloud-native on GCP</span></div>
-    <div class="stat-item"><strong>Dev + DevOps</strong><span>I write the code and ship it: Docker, CI/CD, GKE</span></div>
-    <div class="stat-item"><strong>3M+</strong><span>Records processed by the platform I work on</span></div>
-    <div class="stat-item"><strong>USA client</strong><span>Delivering for S&amp;P Global Mobility through my employer</span></div>
-  </section>
-
-  <!-- 4. What I do -->
+  <!-- 5. Core Capabilities & Interactive Skill Explorer -->
   <section class="section-block">
     <div class="section-heading">
-      <div><p class="eyebrow">What I do</p><h2>From code to cloud</h2></div>
-      <a class="text-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
+      <div>
+        <p class="eyebrow">Capabilities</p>
+        <h2>From code to cloud</h2>
+      </div>
+      <a class="text-link" href="/about/">Full profile & stack <span aria-hidden="true">→</span></a>
     </div>
+
     <div class="services-grid">
       {services.map((service, i) => (
         <article class="service-card">
-          <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="service-num tabular-nums">{String(i + 1).padStart(2, '0')}.</span>
           <h3>{service.title}</h3>
           <p>{service.description}</p>
         </article>
@@ -109,17 +252,49 @@ const fullTime = openTo[0];
     </section>
   )}
 
-  <!-- 5. Current work -->
+  <!-- 6. Rewards, Recognition & Credentials -->
   <section class="section-block">
     <div class="section-heading">
-      <div><p class="eyebrow">Current work</p><h2>{currentRole.role}</h2></div>
-      <a class="text-link" href="/experience/">Full experience <span aria-hidden="true">→</span></a>
+      <div>
+        <p class="eyebrow">Awards & Credentials</p>
+        <h2>Recognition & milestones</h2>
+        <p class="section-sub">Key delivery commendations, production reliability milestones, and core credentials across 7+ years.</p>
+      </div>
+      <a class="text-link" href="/recognition/">All recognition & rewards <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="recognition-grid">
+      {featuredRecognitions.map((item) => (
+        <article class="recognition-card">
+          <div class="meta-inline">
+            <span class="meta-accent">{item.category}</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="tabular-nums">{item.period}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.details}</p>
+          <div class="recognition-card-foot">
+            <span style="font-size: 12.5px; color: var(--muted);">{item.issuer}</span>
+            <button type="button" class="recognition-trigger" data-open-recognition={item.id}>
+              Details →
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. Current Work Snapshot -->
+  <section class="section-block">
+    <div class="section-heading">
+      <div><p class="eyebrow">Current Role</p><h2>{currentRole.role}</h2></div>
+      <a class="text-link" href="/experience/">Full experience (7 roles) <span aria-hidden="true">→</span></a>
     </div>
     <div class="current-role-card">
       <div class="role-heading">
         <div>
-          <h3>{currentRole.client}</h3>
-          <p>{currentRole.clientNote} · via {currentRole.company}</p>
+          <h3>{currentRole.company}</h3>
+          <p>Client engagement: {currentRole.client}{currentRole.clientNote && ` · ${currentRole.clientNote}`}</p>
         </div>
         <span class="role-period">{currentRole.period}</span>
       </div>
@@ -129,28 +304,134 @@ const fullTime = openTo[0];
     </div>
   </section>
 
-  <!-- 6. Articles -->
+  <!-- 8. Latest Technical Articles -->
   <section class="section-block">
     <div class="section-heading">
-      <div><p class="eyebrow">Technical writing</p><h2>Latest articles</h2></div>
+      <div><p class="eyebrow">Technical Writing</p><h2>Latest articles</h2></div>
       <a class="text-link" href="/blog/">View all articles <span aria-hidden="true">→</span></a>
     </div>
     <ArticleList posts={posts} layout="grid" emptyTitle="Technical notes are coming here." />
   </section>
 
-  <!-- 7. Closing call to action -->
+  <!-- 9. Closing Call to Action -->
   {freelanceMode ? (
     <CtaBand />
   ) : (
     <section class="cta-band">
       <div>
-        <h2>{fullTime?.title ?? 'Open to full-time roles'}</h2>
+        <h2>{fullTime?.title ?? 'Open to Senior Software Engineer roles'}</h2>
         <p>{fullTime?.description}</p>
       </div>
       <div class="hero-actions">
-        <a class="button button-primary" href="/contact/">Contact me <span aria-hidden="true">→</span></a>
-        <a class="button button-secondary" href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+        {showEmail && (
+          <button
+            type="button"
+            class="button button-secondary"
+            data-copy-text={siteConfig.email}
+            data-copy-target="home-copy-feedback"
+          >
+            Copy email
+          </button>
+        )}
+        <a class="button button-ghost" href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        {showEmail && <span id="home-copy-feedback" class="copy-feedback" role="status" aria-live="polite">Copied!</span>}
       </div>
     </section>
   )}
+
+  <!-- Accessible Case Study & Recognition Detail Modal -->
+  <dialog class="detail-modal" id="home-detail-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="modal-kicker" style="margin: 0;"></p>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script define:vars={{ caseStudies, recognitions }}>
+    // Case Study Workbench Tabs
+    const caseTabs = document.querySelectorAll('[data-case-tab]');
+    const casePanels = document.querySelectorAll('[data-case-panel]');
+    caseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-case-tab');
+        caseTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        casePanels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-case-panel') !== id;
+        });
+      });
+    });
+
+    // Modal for Case Studies & Recognitions
+    const modal = document.getElementById('home-detail-modal');
+    const modalKicker = document.getElementById('modal-kicker');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeBtn = document.getElementById('modal-close-btn');
+
+    const openModal = (kicker, title, html) => {
+      if (!modal || !modalKicker || !modalTitle || !modalBody) return;
+      modalKicker.textContent = kicker;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.showModal();
+    };
+
+    closeBtn?.addEventListener('click', () => modal?.close());
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    document.querySelectorAll('[data-open-case]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-open-case');
+        const cs = caseStudies.find((item) => item.id === id);
+        if (!cs) return;
+        const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        openModal(
+          `${cs.category} · ${cs.organization} · ${cs.period}`,
+          cs.title,
+          `
+            <p style="margin: 0 0 12px; color: var(--ink); font-weight: 600;">Outcome: ${escapeHtml(cs.metric)}</p>
+            <p style="margin: 0;">${escapeHtml(cs.summary)}</p>
+            <div class="modal-grid">
+              <div class="modal-block"><h4>Engineering Challenge</h4><p>${escapeHtml(cs.challenge)}</p></div>
+              <div class="modal-block"><h4>Architecture & Implementation</h4><p>${escapeHtml(cs.architecture)}</p></div>
+              <div class="modal-block"><h4>Measured Impact</h4><p>${escapeHtml(cs.impact)}</p></div>
+              <div class="modal-block"><h4>Technology & Patterns</h4><p>${cs.stack.map(escapeHtml).join(' · ')} — Patterns: ${cs.patterns.map(escapeHtml).join(' · ')}</p></div>
+            </div>
+          `,
+        );
+      });
+    });
+
+    document.querySelectorAll('[data-open-recognition]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-open-recognition');
+        const rec = recognitions.find((item) => item.id === id);
+        if (!rec) return;
+        const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        openModal(
+          `${rec.category} · ${rec.period}`,
+          rec.title,
+          `
+            <p style="margin: 0 0 8px; color: var(--muted); font-weight: 600;">${escapeHtml(rec.issuer)} — ${escapeHtml(rec.context)}</p>
+            <p style="margin: 0 0 16px;">${escapeHtml(rec.details)}</p>
+            <div class="modal-block">
+              <h4>Key Highlights</h4>
+              <ul style="margin: 8px 0 0; padding-left: 18px;">
+                ${rec.highlights.map((h) => `<li style="margin: 5px 0;">${escapeHtml(h)}</li>`).join('')}
+              </ul>
+            </div>
+          `,
+        );
+      });
+    });
+  </script>
 </BaseLayout>

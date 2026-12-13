@@ -7,12 +7,70 @@ import { getPublishedPosts } from '../../lib/posts';
 
 const posts = await getPublishedPosts();
 ---
-<BaseLayout title="Articles on .NET, Docker & Kubernetes" description="Practical articles and notes on ASP.NET Core, .NET, Docker, Kubernetes, CI/CD, Google Cloud and DevOps by Ravi Prakash.">
+<BaseLayout
+  title="Articles & Notes — .NET, Cloud & DevOps"
+  description="Practical articles and engineering notes on ASP.NET Core, Python, Angular, Docker, Kubernetes, CI/CD, and Google Cloud by Ravi Prakash."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Articles', path: '/blog/' }]}
+  schema={[
+    {
+      '@type': 'Blog',
+      name: 'Ravi Prakash — Technical Articles & Notes',
+      url: new URL('/blog/', Astro.site ?? 'https://raviprakash.dev').href,
+      author: { '@id': new URL('/#person', Astro.site ?? 'https://raviprakash.dev').href },
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.data.title,
+        description: p.data.description,
+        datePublished: p.data.pubDate.toISOString(),
+        url: new URL(`/blog/${p.id}/`, Astro.site ?? 'https://raviprakash.dev').href,
+      })),
+    },
+  ]}
+>
   <PageIntro
-    eyebrow="The notebook"
+    eyebrow="Technical Notebook"
     title="Articles & notes"
-    description="Practical walkthroughs, explanations, and useful references from my engineering journey."
+    description="Practical walkthroughs, architecture patterns, and engineering references from code to cloud."
   />
-  <CategoryFilter />
+
+  <div class="blog-controls">
+    <CategoryFilter />
+    <div class="search-box">
+      <label for="article-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search articles</label>
+      <input
+        id="article-search"
+        class="search-input"
+        type="search"
+        placeholder="Search by topic, tag, or keyword..."
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
   <ArticleList posts={posts} />
+
+  <div id="search-empty-state" class="empty-state" hidden>
+    <strong>No matching articles found.</strong>
+    <p>Try clearing the search box or choosing another category.</p>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('article-search') as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('[data-article-card]');
+    const emptyMsg = document.getElementById('search-empty-state');
+
+    searchInput?.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const haystack = card.getAttribute('data-search') ?? '';
+        const match = !q || haystack.includes(q);
+        card.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0 || cards.length === 0;
+      }
+    });
+  </script>
 </BaseLayout>

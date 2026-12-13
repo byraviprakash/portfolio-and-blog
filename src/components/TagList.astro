@@ -8,6 +8,11 @@ const { tags } = Astro.props;
 ---
 {tags.length > 0 && (
   <div class="tag-list">
-    {tags.map((tag) => <a href={getTagUrl(tag)}>#{tag}</a>)}
+    {tags.map((tag, idx) => (
+      <>
+        {idx > 0 && <span class="meta-sep" aria-hidden="true">·</span>}
+        <a href={getTagUrl(tag)}>#{tag}</a>
+      </>
+    ))}
   </div>
 )}

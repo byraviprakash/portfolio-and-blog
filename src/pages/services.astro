@@ -9,7 +9,7 @@ import { workProcess, workingPrinciples, freelanceMode } from '../config/site';
 // In portfolio mode (freelanceMode = false) this page is switched off and sends visitors home.
 if (!freelanceMode) return Astro.redirect('/');
 ---
-<BaseLayout title="ASP.NET Core, Docker & Kubernetes Services" description="Cloud-native .NET development, Docker and Kubernetes deployment on Google Cloud, CI/CD pipelines, and performance work for teams in Europe and the USA.">
+<BaseLayout title="Services — Cloud-Native .NET & DevOps" description="Cloud-native .NET development, Docker and Kubernetes deployment on Google Cloud, CI/CD pipelines, and performance work for teams in Europe and the USA.">
   <PageIntro
     eyebrow="Services"
     title="Cloud-native .NET, from code to production."
@@ -18,8 +18,8 @@ if (!freelanceMode) return Astro.redirect('/');
 
   <p class="transparency-note">
     A note on my background: my experience comes from full-time engineering roles, most recently
-    on a platform for S&amp;P Global Mobility through my employer. I am open to full-time,
-    contract, and freelance opportunities.
+    at Pure Software (acquired by Happiest Minds) delivering a cloud-native platform for a
+    USA-based enterprise client (S&P Global Mobility). I am open to full-time, contract, and freelance opportunities.
   </p>
 
   <section class="section-block">
@@ -41,7 +41,7 @@ if (!freelanceMode) return Astro.redirect('/');
   </section>
 
   <section class="section-block">
-    <div class="section-heading"><div><p class="eyebrow">Working together</p><h2>Time zones &amp; communication</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Working together</p><h2>Time zones & communication</h2></div></div>
     <AvailabilityPanel />
     <ul class="principles-list">
       {workingPrinciples.map((item) => <li>{item}</li>)}

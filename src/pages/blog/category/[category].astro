@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 const { group } = Astro.props as { group: Group };
 ---
-<BaseLayout title={`${group.name} articles`} description={`Articles about ${group.name}.`}>
+<BaseLayout title={`${group.name} Articles`} description={`Technical articles and notes on ${group.name} by Ravi Prakash.`}>
   <PageIntro eyebrow="Category" title={group.name} description={`${group.posts.length} article${group.posts.length === 1 ? '' : 's'} about ${group.name}.`} />
   <CategoryFilter active={group.slug} />
   <ArticleList posts={group.posts} />

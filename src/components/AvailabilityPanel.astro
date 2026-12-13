@@ -3,7 +3,7 @@ import { siteConfig, availability } from '../config/site';
 ---
 <div class="availability-panel">
   <div class="availability-summary">
-    <span class="status-pill"><span class="eyebrow-dot"></span>{availability.status}</span>
+    <p class="eyebrow">{availability.status}</p>
     <h3>Remote-first, across time zones</h3>
     <p>Based in {siteConfig.location} · {siteConfig.timezone}. {availability.responseTime}</p>
   </div>

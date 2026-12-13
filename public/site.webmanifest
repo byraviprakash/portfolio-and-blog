@@ -1,0 +1,16 @@
+{
+  "name": "Ravi Prakash — Software & Cloud Solutions Engineer",
+  "short_name": "Ravi Prakash",
+  "description": "Portfolio, cloud-native .NET case studies, experience, and technical notes of Ravi Prakash.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

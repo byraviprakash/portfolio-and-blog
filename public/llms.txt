@@ -1,0 +1,23 @@
+# Ravi Prakash — Software & Cloud Solutions Engineer
+
+> Personal portfolio, engineering case studies, career timeline, awards/recognition, and technical articles of Ravi Prakash (New Delhi, India).
+
+- Website: https://raviprakash.dev/
+- Role: Software & Cloud Solutions Engineer (7+ years experience)
+- Current Engagement: Senior Software Engineer at Pure Software (Happiest Minds), working on a 7-microservice ASP.NET Core platform on Google Cloud for client S&P Global Mobility (3M+ records)
+- Past Experience: IndiGo Airlines (via StatusNeo), PeopleStrong, KiwiTech, Nippon Data Systems, Amigo Infotech
+- Education: MCA (75%, Punjab Technical University), BCA (69%, MCRPV Bhopal)
+- Core Stack: ASP.NET Core, C#, .NET 8/10, Angular, Python, Microservices, Docker, Kubernetes (GKE), Google Cloud Platform (Pub/Sub, Cloud SQL, Cloud Storage, Artifact Registry), AWS, GitHub Actions, GitLab CI, SQL Server, PostgreSQL, MongoDB, Redis, OpenTelemetry
+- GitHub: https://github.com/byraviprakash
+- LinkedIn: https://www.linkedin.com/in/ravi-prakash-4893a529
+- Email: raviprakash.mailbox@gmail.com
+
+## Key Pages
+- Home & Profile: https://raviprakash.dev/
+- Career Experience: https://raviprakash.dev/experience/
+- Recognition & Milestones: https://raviprakash.dev/recognition/
+- About & Technical Stack: https://raviprakash.dev/about/
+- Technical Articles: https://raviprakash.dev/blog/
+- Contact: https://raviprakash.dev/contact/
+- Sitemap: https://raviprakash.dev/sitemap.xml
+- RSS Feed: https://raviprakash.dev/rss.xml

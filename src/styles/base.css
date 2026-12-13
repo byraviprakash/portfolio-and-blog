@@ -1,5 +1,5 @@
 /* =========================================================
-   BASE  -  reset and default styles for plain HTML elements
+   BASE - reset and default styles for plain HTML elements
    ========================================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,21 +20,46 @@ body {
   transition: background-color var(--speed) ease, color var(--speed) ease;
 }
 
-h1, h2, h3 {
+[data-theme="dark"] body {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  font-weight: var(--fw-heavy);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-heading);
   color: var(--ink);
+  text-wrap: balance;
 }
 
-a { color: inherit; text-decoration: none; transition: color var(--speed-fast) ease; }
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--speed-fast) ease;
+}
 a:hover { color: var(--accent); }
 img { max-width: 100%; }
+
+button {
+  font-family: inherit;
+}
 
 ::selection { background: var(--accent-soft); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
 /* Page container */
-.site-shell { width: min(var(--page-width), calc(100% - var(--page-gutter))); margin: 0 auto; }
+.site-shell {
+  width: min(var(--page-width), calc(100% - var(--page-gutter)));
+  margin: 0 auto;
+}
 main { padding-bottom: 88px; }
+
+@media print {
+  .site-header, .site-footer, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .site-shell { width: 100%; }
+  main { padding-bottom: 0; }
+}

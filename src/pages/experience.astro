@@ -2,22 +2,43 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { experience, education } from '../config/site';
 ---
-<BaseLayout title="Experience: Senior .NET Developer" description="Work experience of Ravi Prakash, senior ASP.NET Core developer: .NET microservices on Google Cloud, Docker, Kubernetes (GKE), CI/CD, Pub/Sub and Redis.">
+<BaseLayout
+  title="Experience — Software & Cloud Solutions Engineer"
+  description="Work experience of Ravi Prakash, Software & Cloud Solutions Engineer: ASP.NET Core, Python, Angular, Docker, Kubernetes (GKE), CI/CD, and Google Cloud."
+  profilePage={true}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Experience', path: '/experience/' }]}
+>
   <section class="page-intro">
-    <p class="eyebrow">Career</p>
+    <p class="eyebrow">Career Timeline</p>
     <h1>Experience</h1>
-    <p>From first commit to production: 7+ years of building and running .NET systems, now on Google Cloud for a USA-based client, through my employer.</p>
+    <p>7+ years building and running software systems from code to cloud—currently at Pure Software delivering on Google Cloud for S&P Global Mobility.</p>
+    <div class="page-intro-actions no-print">
+      <div class="segmented-bar" role="tablist" aria-label="Filter experience by focus">
+        <button type="button" class="segmented-btn is-active" role="tab" aria-selected="true" data-exp-filter="all">All Roles ({experience.length})</button>
+        <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-exp-filter="Cloud & Enterprise">Cloud & Enterprise</button>
+        <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-exp-filter="Product & Backend">Product & Backend</button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a class="text-link" href="/recognition/">Awards & recognition <span aria-hidden="true">→</span></a>
+        <button type="button" class="button button-ghost" id="print-resume-btn">Print / Save PDF</button>
+      </div>
+    </div>
   </section>
-  <section class="timeline-section">
+
+  <section class="timeline-section" aria-label="Career history">
     {experience.map((item) => (
-      <article class:list={["timeline-item", { "timeline-current": item.current }]}>
+      <article
+        class:list={['timeline-item', { 'timeline-current': item.current }]}
+        data-exp-item
+        data-exp-category={item.category}
+      >
         <div class="timeline-marker"></div>
         <div class="timeline-content">
           <div class="role-heading">
             <div>
-              <p class="eyebrow role-label">{item.role}</p>
+              <p class="eyebrow role-label">{item.role} · {item.category}</p>
               <h2>{item.company}</h2>
-              {item.client && <p class="client-line">Client: {item.client}{item.clientNote && ` · ${item.clientNote}`}</p>}
+              {item.client && <p class="client-line">Client engagement: {item.client}{item.clientNote && ` · ${item.clientNote}`}</p>}
             </div>
             <span class="role-period">{item.period}</span>
           </div>
@@ -28,15 +49,38 @@ import { experience, education } from '../config/site';
       </article>
     ))}
   </section>
+
   <section class="section-block education-section">
-    <div class="section-heading"><div><p class="eyebrow">Education</p><h2>Academic background</h2></div></div>
+    <div class="section-heading">
+      <div><p class="eyebrow">Education</p><h2>Academic background</h2></div>
+    </div>
     <div class="education-grid">
       {education.map((item) => (
         <article class="education-card">
           <h3>{item.degree}</h3>
-          <p>{item.institution}</p>
+          <p>{item.institution} · <span class="tabular-nums">{item.score}</span></p>
         </article>
       ))}
     </div>
   </section>
+
+  <script>
+    const expBtns = document.querySelectorAll('[data-exp-filter]');
+    const expItems = document.querySelectorAll<HTMLElement>('[data-exp-item]');
+    expBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-exp-filter');
+        expBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        expItems.forEach((item) => {
+          item.hidden = filter !== 'all' && item.getAttribute('data-exp-category') !== filter;
+        });
+      });
+    });
+
+    document.getElementById('print-resume-btn')?.addEventListener('click', () => window.print());
+  </script>
 </BaseLayout>
