@@ -59,7 +59,7 @@ a.category:hover { color: var(--accent-strong); }
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
   transition: border-color var(--speed) ease, transform var(--speed) var(--ease), box-shadow var(--speed) ease;
 }
-/* cards you can hover lift slightly and get a soft gold edge */
+/* cards you can hover lift slightly and get a soft accent edge */
 .service-card:hover, .article-card:hover, .skill-card:hover, .stat-item:hover, .education-card:hover,
 .timeline-content:hover, .contact-panel > div:hover, .post-nav a:hover {
   border-color: var(--accent-glow); transform: translateY(-3px); box-shadow: var(--shadow-hover);

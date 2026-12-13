@@ -19,7 +19,7 @@ export const showPhone = false;
  * true  = photo shown on the Home page and used when the site is shared (LinkedIn, WhatsApp)
  * false = photo hidden; the Home page text uses the full width and the logo is used for sharing
  */
-export const showPhoto = false;
+export const showPhoto = true;
 
 export const siteConfig = {
   name: 'Ravi Prakash',
@@ -28,14 +28,14 @@ export const siteConfig = {
   /** Browser-tab / Google title for the home page. Keep under ~60 characters. */
   /** Brand name shown in the header, browser tab and link previews */
   brand: 'Ravi Prakash',
-  seoTitle: 'Ravi Prakash | Full-Cycle Software Engineer · Code to Cloud',
+  seoTitle: 'Ravi Prakash | Software & Cloud Solutions Engineer · Code to Cloud',
   jobTitle: 'Senior .NET Engineer',
-  image: showPhoto ? '/images/ravi-prakash.jpg' : '/images/logo-icon.png',
+  image: showPhoto ? '/images/ravi-prakash-portrait%20in%20Navy.png' : '/images/logo-icon.png',
   /** Topics used in structured data (schema.org knowsAbout) so Google understands the expertise. */
   knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Automation', 'Code to Cloud', 'Software Development', 'Cloud Solutions', 'Cloud Infrastructure', 'Infrastructure Solutions', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB', 'Redis', 'Cloud Pub/Sub', 'Event-driven architecture'],
   description: freelanceMode
-    ? 'Ravi Prakash, full-cycle software engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.'
-    : 'Ravi Prakash, full-cycle software engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.',
+    ? 'Ravi Prakash, Software & Cloud Solutions Engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.'
+    : 'Ravi Prakash, Software & Cloud Solutions Engineer (7+ years): software development, cloud infrastructure and CI/CD with ASP.NET Core, Docker and Kubernetes on GCP and AWS.',
   url: 'https://raviprakash.dev',
   email: 'raviprakash.mailbox@gmail.com',
   phone: '+91-8860711226', // only shown when showPhone = true
@@ -137,8 +137,8 @@ export const skillGroups = [
     skills: ['Docker', 'Kubernetes', 'GitHub Actions', 'GitLab CI', 'Linux', 'Shell scripting', 'Git branching strategies', 'OpenTelemetry'],
   },
   {
-    title: 'Backend & architecture',
-    skills: ['C#', '.NET 8 / 10', 'ASP.NET Core Web API', 'Minimal APIs', 'Entity Framework Core', 'LINQ', 'Microservices', 'Event-driven architecture', 'Clean Architecture', 'SOLID', 'API versioning', 'Rate limiting', 'Polly resiliency', 'Python'],
+    title: 'Backend, frontend & architecture',
+    skills: ['C#', '.NET 8 / 10', 'ASP.NET Core Web API', 'Minimal APIs', 'Entity Framework Core', 'LINQ', 'Microservices', 'Event-driven architecture', 'Clean Architecture', 'SOLID', 'API versioning', 'Rate limiting', 'Polly resiliency', 'Python', 'Angular'],
   },
   {
     title: 'Data, tools & quality',

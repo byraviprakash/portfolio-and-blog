@@ -16,14 +16,17 @@ const fullTime = openTo[0];
   <section class="hero">
     <div class="hero-main">
       <p class="eyebrow"><span class="eyebrow-dot"></span> {siteConfig.remote}</p>
-      <h1><span class="nowrap">Full-Cycle Software Engineer</span><span class="h1-sub">Building Modern Software, Cloud &amp; DevOps Solutions.</span></h1>
+      <h1><span class="nowrap">Software & Cloud Solutions Engineer</span><span class="h1-sub">Engineering Scalable Systems from Code to Cloud.</span></h1>
       <p class="hero-copy">
-        I build reliable web applications and APIs, and take them all the way to production:
-        containerized, deployed through automated CI/CD pipelines, and running on the cloud.
-        My main stack is ASP.NET Core, Docker, Kubernetes and Google Cloud.
+        I design, build and deliver modern software solutions, from backend services and web applications
+        to cloud infrastructure and production deployments. My core technologies include ASP.NET Core, Angular,
+        Python, Docker, Kubernetes and Google Cloud, with hands-on experience in application architecture,
+        CI/CD automation and production operations.
+      </p>
+      <p class="hero-copy hero-copy-follow">
         {freelanceMode
-          ? ' I am open to a full-time role with a company in India or abroad, and to selected remote projects with teams in Europe and the USA.'
-          : ' I am open to full-time senior engineering roles, in India or fully remote with international teams.'}
+          ? 'I am open to a full-time role with a company in India or abroad, and to selected remote projects with teams in Europe and the USA.'
+          : 'I am open to senior engineering opportunities in India and full-time remote roles with international teams.'}
       </p>
       <p class="hero-note">I start simple, build for the users a product has today, and keep a clean path to scale as it grows.</p>
       <div class="hero-actions">
@@ -34,17 +37,23 @@ const fullTime = openTo[0];
 
     {showPhoto ? (
       <figure class="hero-photo">
-        <picture>
-          <source media="(max-width: 760px)" srcset="/images/ravi-prakash-wide.jpg" width="1200" height="900" />
-          <img src="/images/ravi-prakash.jpg" alt="Ravi Prakash, Full-Cycle Software Engineer" width="800" height="800" loading="eager" fetchpriority="high" />
-        </picture>
+        <div class="hero-photo-frame">
+          <picture>
+            <source type="image/webp" srcset="/images/ravi-prakash-portrait-navy-balanced.webp" width="1111" height="1445" />
+            <img src="/images/ravi-prakash-portrait-navy-balanced.png" alt="Portrait of Ravi Prakash, Software &amp; Cloud Solutions Engineer" width="1111" height="1445" loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <figcaption class="hero-photo-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span><strong>{siteConfig.name}</strong><small>Senior Software Engineer · 7+ yrs</small></span>
+        </figcaption>
       </figure>
     ) : (
       <div class="glance-card" aria-label="Profile at a glance">
         <div class="glance-bar" aria-hidden="true"><i></i><i></i><i></i><span>profile.json</span></div>
         <pre class="glance-body"><span class="p">{'{'}</span>
   <span class="k">"name"</span><span class="p">:</span> <span class="s">"{siteConfig.name}"</span><span class="p">,</span>
-  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Full-Cycle Software Engineer"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Software &amp; Cloud Solutions Engineer"</span><span class="p">,</span>
   <span class="k">"experience"</span><span class="p">:</span> <span class="s">"7+ years"</span><span class="p">,</span>
   <span class="k">"stack"</span><span class="p">: [</span><span class="s">"ASP.NET Core"</span><span class="p">,</span> <span class="s">"Docker"</span><span class="p">,</span>
             <span class="s">"Kubernetes"</span><span class="p">,</span> <span class="s">"GCP"</span><span class="p">,</span> <span class="s">"AWS"</span><span class="p">],</span>
@@ -59,7 +68,7 @@ const fullTime = openTo[0];
   <!-- 2. Technology strip -->
   <section class="tech-strip" aria-label="Core technologies">
     <div class="topic-row">
-      <span>Software Development</span><span>Cloud Solutions</span><span>Infrastructure</span><span>Google Cloud</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Automation</span><span>ASP.NET Core</span><span>TypeScript</span><span>#CodeToCloud</span>
+      <span>Software Development</span><span>Cloud Solutions</span><span>Infrastructure</span><span>Google Cloud</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Automation</span><span>ASP.NET Core</span><span>Angular</span><span>Python</span><span>TypeScript</span><span>CodeToCloud</span>
     </div>
   </section>
 
