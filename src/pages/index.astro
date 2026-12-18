@@ -7,6 +7,7 @@ import { getLatestPosts } from '../lib/posts';
 import {
   siteConfig,
   homeHero,
+  coreStack,
   highlights,
   caseStudies,
   recognitions,
@@ -23,28 +24,11 @@ const posts = await getLatestPosts(3);
 const currentRole = experience[0];
 const fullTime = openTo[0];
 const featuredRecognitions = recognitions.slice(0, 3);
-const coreStack = [
-  'ASP.NET Core',
-  'C#',
-  '.NET 8 / 10',
-  'Python',
-  'Angular',
-  'Microservices',
-  'Google Cloud (GKE, Pub/Sub, Cloud SQL)',
-  'AWS',
-  'Docker',
-  'Kubernetes',
-  'GitHub Actions',
-  'Redis',
-  'MongoDB',
-  'SQL Server',
-  'OpenTelemetry',
-];
 ---
 <BaseLayout title={siteConfig.name} description={siteConfig.description} type="profile" profilePage={true}>
   <!-- Top utility row: location kicker + theme switch -->
   <div class="hero-topbar">
-    <p class="eyebrow" style="margin: 0;">{homeHero.kicker}</p>
+    <p class="eyebrow eyebrow-flush">{homeHero.kicker}</p>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
       <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
@@ -274,7 +258,7 @@ const coreStack = [
           <h3>{item.title}</h3>
           <p>{item.details}</p>
           <div class="recognition-card-foot">
-            <span style="font-size: 12.5px; color: var(--muted);">{item.issuer}</span>
+            <span class="meta-muted">{item.issuer}</span>
             <button type="button" class="recognition-trigger" data-open-recognition={item.id}>
               Details →
             </button>
@@ -345,7 +329,7 @@ const coreStack = [
     <div class="modal-shell">
       <div class="modal-head">
         <div>
-          <p class="eyebrow" id="modal-kicker" style="margin: 0;"></p>
+          <p class="eyebrow eyebrow-flush" id="modal-kicker"></p>
           <h3 id="modal-title"></h3>
         </div>
         <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
@@ -398,8 +382,8 @@ const coreStack = [
           `${cs.category} · ${cs.organization} · ${cs.period}`,
           cs.title,
           `
-            <p style="margin: 0 0 12px; color: var(--ink); font-weight: 600;">Outcome: ${escapeHtml(cs.metric)}</p>
-            <p style="margin: 0;">${escapeHtml(cs.summary)}</p>
+            <p class="modal-lead">Outcome: ${escapeHtml(cs.metric)}</p>
+            <p class="modal-text">${escapeHtml(cs.summary)}</p>
             <div class="modal-grid">
               <div class="modal-block"><h4>Engineering Challenge</h4><p>${escapeHtml(cs.challenge)}</p></div>
               <div class="modal-block"><h4>Architecture & Implementation</h4><p>${escapeHtml(cs.architecture)}</p></div>
@@ -421,12 +405,12 @@ const coreStack = [
           `${rec.category} · ${rec.period}`,
           rec.title,
           `
-            <p style="margin: 0 0 8px; color: var(--muted); font-weight: 600;">${escapeHtml(rec.issuer)} — ${escapeHtml(rec.context)}</p>
-            <p style="margin: 0 0 16px;">${escapeHtml(rec.details)}</p>
+            <p class="modal-meta">${escapeHtml(rec.issuer)} — ${escapeHtml(rec.context)}</p>
+            <p class="modal-text">${escapeHtml(rec.details)}</p>
             <div class="modal-block">
               <h4>Key Highlights</h4>
-              <ul style="margin: 8px 0 0; padding-left: 18px;">
-                ${rec.highlights.map((h) => `<li style="margin: 5px 0;">${escapeHtml(h)}</li>`).join('')}
+              <ul class="modal-list">
+                ${rec.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
               </ul>
             </div>
           `,

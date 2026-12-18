@@ -1,0 +1,38 @@
+---
+import BrandMark from './BrandMark.astro';
+import { navigation } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <BrandMark />
+
+  <nav id="site-nav" aria-label="Main navigation">
+    {navigation.map((item) => (
+      <a
+        href={item.href}
+        class:list={{
+          active:
+            currentPath === item.href ||
+            (item.href === '/blog/' && currentPath.startsWith('/blog/')),
+        }}
+      >
+        {item.label}
+      </a>
+    ))}
+    <div class="mobile-theme-row">
+      <span>Appearance</span>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
+        <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="header-actions">
+    <a class="nav-cta" href="/contact/">Get in touch</a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

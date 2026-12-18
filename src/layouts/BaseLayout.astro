@@ -1,17 +1,9 @@
 ---
-import { siteConfig, navigation, experience, education, recognitions, showEmail, showPhone, showPhoto } from '../config/site';
+import { siteConfig, showEmail, showPhoto } from '../config/site';
+import { buildJsonLd, type BreadcrumbItem } from '../lib/seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-import '../styles/tokens.css';
-import '../styles/base.css';
-import '../styles/layout.css';
-import '../styles/components.css';
-import '../styles/pages.css';
-import '../styles/effects.css';
-
-interface BreadcrumbItem {
-  name: string;
-  path: string;
-}
 
 interface Props {
   title?: string;
@@ -36,114 +28,17 @@ const pageTitle = title === siteConfig.name ? siteConfig.seoTitle : `${title} | 
 const siteUrl = Astro.site ?? new URL(siteConfig.url);
 const canonical = new URL(Astro.url.pathname, siteUrl);
 const imageUrl = new URL(siteConfig.image, siteUrl);
-const personId = new URL('/#person', siteUrl).href;
-const websiteId = new URL('/#website', siteUrl).href;
-const currentRole = experience[0];
-const buildDateIso = new Date().toISOString();
 
-const personSchema = {
-  '@type': 'Person',
-  '@id': personId,
-  name: siteConfig.name,
-  givenName: 'Ravi',
-  familyName: 'Prakash',
-  alternateName: ['byraviprakash', 'Ravi Prakash Software & Cloud Solutions Engineer'],
-  identifier: 'byraviprakash',
-  jobTitle: siteConfig.role,
-  description: siteConfig.description,
-  url: siteUrl.href,
-  mainEntityOfPage: siteUrl.href,
-  image: {
-    '@type': 'ImageObject',
-    url: imageUrl.href,
-    ...(showPhoto ? { width: 1111, height: 1445 } : {}),
-    caption: `${siteConfig.name}, ${siteConfig.role}`,
-  },
-  ...(showEmail ? { email: `mailto:${siteConfig.email}` } : {}),
-  ...(showPhone ? { telephone: siteConfig.phone } : {}),
-  address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
-  homeLocation: { '@type': 'Place', name: 'New Delhi, India' },
-  knowsLanguage: ['English'],
-  worksFor: {
-    '@type': 'Organization',
-    name: currentRole.company,
-  },
-  hasOccupation: {
-    '@type': 'Occupation',
-    name: siteConfig.jobTitle,
-    occupationalCategory: siteConfig.role,
-    skills: siteConfig.knowsAbout.join(', '),
-  },
-  alumniOf: education.map((edu) => ({
-    '@type': 'EducationalOrganization',
-    name: edu.institution,
-  })),
-  hasCredential: education.map((edu) => ({
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'degree',
-    name: edu.degree,
-    recognizedBy: {
-      '@type': 'Organization',
-      name: edu.institution,
-    },
-  })),
-  award: recognitions.slice(0, 3).map((rec) => `${rec.title} — ${rec.issuer}`),
-  knowsAbout: siteConfig.knowsAbout,
-  sameAs: [siteConfig.social.github, siteConfig.social.linkedin, siteConfig.social.devopsNotes],
-};
-
-const profilePageSchema = profilePage
-  ? [
-      {
-        '@type': 'ProfilePage',
-        '@id': `${canonical.href}#profilepage`,
-        url: canonical.href,
-        name: pageTitle,
-        description,
-        inLanguage: 'en',
-        dateCreated: '2025-01-01T00:00:00+05:30',
-        dateModified: buildDateIso,
-        isPartOf: { '@id': websiteId },
-        about: { '@id': personId },
-        mainEntity: { '@id': personId },
-      },
-    ]
-  : [];
-
-const breadcrumbSchema =
-  breadcrumbs.length > 0
-    ? [
-        {
-          '@type': 'BreadcrumbList',
-          '@id': `${canonical.href}#breadcrumb`,
-          itemListElement: breadcrumbs.map((crumb, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: crumb.name,
-            item: new URL(crumb.path, siteUrl).href,
-          })),
-        },
-      ]
-    : [];
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    personSchema,
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: siteUrl.href,
-      name: siteConfig.brand,
-      alternateName: ['Ravi Prakash, Software & Cloud Solutions Engineer'],
-      author: { '@id': personId },
-      inLanguage: 'en',
-    },
-    ...profilePageSchema,
-    ...breadcrumbSchema,
-    ...schema,
-  ],
-};
+const jsonLd = buildJsonLd({
+  siteUrl,
+  canonical,
+  pageTitle,
+  description,
+  imageUrl,
+  profilePage,
+  breadcrumbs,
+  extraSchema: schema,
+});
 ---
 <!doctype html>
 <html lang="en">
@@ -206,69 +101,13 @@ const jsonLd = {
   </head>
   <body>
     <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="/">{siteConfig.brand}</a>
-
-        <nav id="site-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a
-              href={item.href}
-              class:list={{
-                active:
-                  Astro.url.pathname === item.href ||
-                  (item.href === '/blog/' && Astro.url.pathname.startsWith('/blog/')),
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-          <div class="mobile-theme-row">
-            <span>Appearance</span>
-            <div class="theme-switch" role="group" aria-label="Color theme">
-              <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
-              <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-            </div>
-          </div>
-        </nav>
-
-        <div class="header-actions">
-          <a class="nav-cta" href="/contact/">Get in touch</a>
-          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </header>
+      <Header />
 
       <main>
         <slot />
       </main>
 
-      <footer class="site-footer">
-        <div class="footer-left">
-          <span>© {new Date().getFullYear()} {siteConfig.name}</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>{siteConfig.role}</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>{siteConfig.location}</span>
-        </div>
-
-        <div class="footer-right">
-          <div class="footer-links">
-            <a href="/experience/">Experience</a>
-            <a href="/recognition/">Recognition</a>
-            <a href="/blog/">Articles</a>
-            <a href={siteConfig.social.github} target="_blank" rel="me noreferrer">GitHub</a>
-            <a href={siteConfig.social.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a>
-            <a href="/sitemap.xml">Sitemap</a>
-            <a href="/rss.xml">RSS</a>
-            {showEmail && <a href={`mailto:${siteConfig.email}`} rel="me">Email</a>}
-          </div>
-          <div class="theme-switch" role="group" aria-label="Color theme">
-            <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
-            <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
 
     <script>

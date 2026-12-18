@@ -1,15 +1,15 @@
 /* =========================================================
-   DESIGN TOKENS
-   60-30-10 Palette: Architectural Off-White & Deep Sapphire Navy
+   THEME TOKENS (Colors, Fonts, Dark Mode, Sizing)
+   Edit this file to change colors, fonts, or site width.
    ========================================================= */
 
 :root {
-  /* ---------- Fonts ---------- */
+  /* Fonts */
   --font-heading: 'Manrope', 'DM Sans', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* ---------- Type Scale ---------- */
+  /* Font Sizes */
   --fs-hero: clamp(32px, 3.8vw, 48px);
   --fs-title: clamp(26px, 2.8vw, 34px);
   --fs-section: clamp(21px, 2.1vw, 26px);
@@ -17,48 +17,21 @@
   --fs-stat: 24px;
   --fs-body: 15px;
   --fs-small: 13px;
-  --fs-label: 12px;
-  --fs-nav: 14px;
-  --fs-button: 14px;
-  --fs-brand: 19px;
 
-  /* ---------- Weights ---------- */
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-heavy: 800;
-
-  /* ---------- Rhythm & Spacing ---------- */
-  --lh-tight: 1.12;
-  --lh-heading: 1.24;
-  --lh-body: 1.65;
-  --ls-heading: -0.025em;
-  --ls-label: 0.01em;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 72px;
+  /* Layout */
   --page-width: 1160px;
   --page-gutter: 48px;
-
-  /* ---------- Radius Scale ---------- */
   --radius-sm: 6px;
   --radius: 12px;
   --radius-lg: 16px;
 
-  /* ---------- Motion (compositor-friendly <= 200ms micro, smooth settling) ---------- */
+  /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --speed-fast: 0.16s;
   --speed: 0.24s;
   --speed-slow: 0.55s;
 
-  /* ---------- Light Theme (Default) ---------- */
+  /* Light Theme (Default) */
   color-scheme: light;
   --bg: #f8fafc;
   --bg-glow: rgba(30, 64, 175, 0.06);
@@ -73,7 +46,6 @@
   --accent: #1e40af;
   --accent-strong: #1e3a8a;
   --accent-soft: rgba(30, 64, 175, 0.08);
-  --accent-glow: rgba(30, 64, 175, 0.22);
   --btn-bg: #0f172a;
   --btn-text: #ffffff;
   --btn-hover: #1e40af;
@@ -85,7 +57,7 @@
   --shadow-header: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
 
-/* ---------- Dark Theme ---------- */
+/* Dark Theme */
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b1120;
@@ -101,7 +73,6 @@
   --accent: #60a5fa;
   --accent-strong: #93c5fd;
   --accent-soft: rgba(96, 165, 250, 0.12);
-  --accent-glow: rgba(96, 165, 250, 0.28);
   --btn-bg: #3b82f6;
   --btn-text: #ffffff;
   --btn-hover: #60a5fa;
@@ -119,8 +90,6 @@
     --fs-title: 24px;
     --fs-section: 20px;
     --fs-stat: 21px;
-    --fs-nav: 15px;
-    --fs-brand: 18px;
     --page-gutter: 32px;
   }
 }

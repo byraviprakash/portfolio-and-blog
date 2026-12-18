@@ -1,0 +1,9 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  href?: string;
+}
+const { href = '/' } = Astro.props;
+---
+<a class="brand" href={href}>{siteConfig.brand}</a>

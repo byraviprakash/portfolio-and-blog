@@ -60,17 +60,62 @@ export const freelanceMode = false;
 
 Profile, skills, experience, education, and navigation are all in `src/config/site.ts`. Edit that one file; the pages read from it.
 
+## Where to make common manual changes
+
+| What you want to change | File to edit |
+| --- | --- |
+| Name, bio, hero, core stack, case studies, recognition, experience, education, skills | `src/config/site.ts` |
+| Brand name / logo mark | `src/components/BrandMark.astro` |
+| Top navigation bar & mobile menu | `src/components/Header.astro` |
+| Footer links & copyright | `src/components/Footer.astro` |
+| Colors, fonts, dark mode, container width, border radius | `src/styles/tokens.css` |
+| Reset, typography, container, motion & print styles | `src/styles/base.css` |
+| Header, footer, navigation & theme switcher styles | `src/styles/layout.css` |
+| Buttons, links, metadata, tabs, cards, CTA band & modals | `src/styles/components.css` |
+| Page layouts & responsive breakpoints (Home, Blog, Experience, etc.) | `src/styles/pages.css` |
+| CSS import order | `src/styles/global.css` |
+| SEO & Google Schema.org (`Person`, `ProfilePage`, `BreadcrumbList`) | `src/lib/seo.ts` |
+| Blog articles (Markdown) | `src/content/blog/` |
+
 ## Project structure
 
 ```text
+public/
+  images/              Active portrait & fallback image
+  favicon.svg          Site icon
+  llms.txt             Plain-text summary for crawlers
+  robots.txt           Search crawler rules
+  site.webmanifest     Web app metadata
 src/
-  content/blog/        Articles (Markdown). One file = one article.
-  content.config.ts    Article fields and validation
-  config/site.ts       Profile, navigation, skills, experience, education
-  lib/posts.ts         Shared article helpers (latest posts, categories, tags, reading time)
-  lib/format.ts        Shared date / URL formatting
-  components/          ArticleCard, ArticleList, TagList, CategoryFilter, PageIntro
-  layouts/             BaseLayout (header, footer, <head>)
-  pages/               Routes; blog/category/ and blog/tag/ are generated automatically
-scripts/new-post.mjs   The "npm run new" command
+  config/site.ts       Single source of truth for all site content & toggles
+  content/blog/        Markdown articles (one file = one article)
+  content.config.ts    Article frontmatter schema & validation
+  lib/
+    format.ts          Shared date & URL helpers
+    posts.ts           Blog queries (latest, categories, tags, reading time)
+    seo.ts             Schema.org JSON-LD builder for Google identity
+  layouts/
+    BaseLayout.astro   Shared page shell (<head>, Header, main slot, Footer, scripts)
+  components/
+    BrandMark.astro    Reusable brand link/mark
+    Header.astro       Sticky top navigation & mobile drawer
+    Footer.astro       Footer links & theme switcher
+    ArticleCard.astro  Blog card item
+    ArticleList.astro  Blog card grid
+    AvailabilityPanel.astro  Time-zone availability (used when freelanceMode = true)
+    CategoryFilter.astro     Blog category filter links
+    CtaBand.astro      Reusable call-to-action band
+    PageIntro.astro    Shared inner-page header
+    ServicesGrid.astro Freelance services grid
+    TagList.astro      Inline tag links
+  pages/               One file per route (+ rss.xml.ts & sitemap.xml.ts)
+  styles/
+    global.css         Font & stylesheet imports only
+    tokens.css         Theme colors, fonts, dark mode & sizing variables
+    base.css           Reset, typography, container, motion & print
+    layout.css         Header, nav, footer & theme switch
+    components.css     Buttons, links, tabs, cards, CTA band & modals
+    pages.css          Section layouts & responsive breakpoints
+scripts/new-post.mjs   Helper for "npm run new"
 ```
+

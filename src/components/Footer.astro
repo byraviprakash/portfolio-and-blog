@@ -1,0 +1,29 @@
+---
+import { siteConfig, showEmail } from '../config/site';
+---
+<footer class="site-footer">
+  <div class="footer-left">
+    <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span>{siteConfig.role}</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span>{siteConfig.location}</span>
+  </div>
+
+  <div class="footer-right">
+    <div class="footer-links">
+      <a href="/experience/">Experience</a>
+      <a href="/recognition/">Recognition</a>
+      <a href="/blog/">Articles</a>
+      <a href={siteConfig.social.github} target="_blank" rel="me noreferrer">GitHub</a>
+      <a href={siteConfig.social.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/rss.xml">RSS</a>
+      {showEmail && <a href={`mailto:${siteConfig.email}`} rel="me">Email</a>}
+    </div>
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <button class="theme-switch-btn" type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <button class="theme-switch-btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</footer>

@@ -55,12 +55,12 @@ const categories = ['All', ...new Set(recognitions.map((r) => r.category))];
           <span class="tabular-nums">{item.period}</span>
         </div>
         <h3>{item.title}</h3>
-        <p style="margin-bottom: 10px;">{item.details}</p>
-        <ul class="recognition-list" style="margin-top: 6px; margin-bottom: 16px;">
+        <p>{item.details}</p>
+        <ul class="recognition-list">
           {item.highlights.map((h) => <li>{h}</li>)}
         </ul>
         <div class="recognition-card-foot">
-          <span style="font-size: 12.5px; color: var(--muted);">{item.issuer}</span>
+          <span class="meta-muted">{item.issuer}</span>
           <button type="button" class="recognition-trigger" data-open-rec-modal={item.id}>
             Inspect →
           </button>
@@ -85,7 +85,7 @@ const categories = ['All', ...new Set(recognitions.map((r) => r.category))];
     <div class="modal-shell">
       <div class="modal-head">
         <div>
-          <p class="eyebrow" id="rec-modal-kicker" style="margin: 0;"></p>
+          <p class="eyebrow eyebrow-flush" id="rec-modal-kicker"></p>
           <h3 id="rec-modal-title"></h3>
         </div>
         <button type="button" class="modal-close" id="rec-modal-close" aria-label="Close modal">✕</button>
@@ -132,12 +132,12 @@ const categories = ['All', ...new Set(recognitions.map((r) => r.category))];
         modalKicker.textContent = `${rec.category} · ${rec.period}`;
         modalTitle.textContent = rec.title;
         modalBody.innerHTML = `
-          <p style="margin: 0 0 8px; color: var(--muted); font-weight: 600;">${escapeHtml(rec.issuer)} — ${escapeHtml(rec.context)}</p>
-          <p style="margin: 0 0 16px;">${escapeHtml(rec.details)}</p>
+          <p class="modal-meta">${escapeHtml(rec.issuer)} — ${escapeHtml(rec.context)}</p>
+          <p class="modal-text">${escapeHtml(rec.details)}</p>
           <div class="modal-block">
             <h4>Verified Outcomes</h4>
-            <ul style="margin: 8px 0 0; padding-left: 18px;">
-              ${rec.highlights.map((h) => `<li style="margin: 5px 0;">${escapeHtml(h)}</li>`).join('')}
+            <ul class="modal-list">
+              ${rec.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
             </ul>
           </div>
         `;

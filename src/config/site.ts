@@ -28,7 +28,7 @@ export const siteConfig = {
   brand: 'Ravi Prakash',
   seoTitle: 'Ravi Prakash | Software & Cloud Solutions Engineer · Code to Cloud',
   jobTitle: 'Senior Software Engineer',
-  image: showPhoto ? '/images/ravi-prakash-portrait%20in%20Navy.png' : '/images/ravi-prakash.jpg',
+  image: showPhoto ? '/images/ravi-prakash-portrait-navy-balanced.png' : '/images/ravi-prakash.jpg',
   knowsAbout: [
     'ASP.NET Core',
     '.NET',
@@ -85,6 +85,24 @@ export const homeHero = {
   philosophy:
     'Start simple, build for the users a product has today, and keep a clean path to scale as it grows.',
 };
+
+export const coreStack = [
+  'ASP.NET Core',
+  'C#',
+  '.NET 8 / 10',
+  'Python',
+  'Angular',
+  'Microservices',
+  'Google Cloud (GKE, Pub/Sub, Cloud SQL)',
+  'AWS',
+  'Docker',
+  'Kubernetes',
+  'GitHub Actions',
+  'Redis',
+  'MongoDB',
+  'SQL Server',
+  'OpenTelemetry',
+];
 
 export const navigation = [
   { label: 'Experience', href: '/experience/' },
